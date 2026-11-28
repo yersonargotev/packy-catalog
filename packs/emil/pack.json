@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "emil",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Emil Kowalski skills for UI design, web and Expo animation, mobile polish, Swift, and frontend libraries",
   "selectable": true,
   "surfaces": [
@@ -238,7 +238,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -383,7 +387,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -744,7 +752,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user approval before writing rules",
+          "writable target repository"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -843,7 +858,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -1043,7 +1062,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     }
   ]
 }

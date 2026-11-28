@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "thermos",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Thermos correctness, security, and maintainability reviews with portable reviewer agents",
   "selectable": true,
   "surfaces": [
@@ -288,7 +288,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "explicit user or parent request for this review",
+          "read access to the target codebase",
+          "target Git repository"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -336,7 +344,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "explicit user or parent request for this review",
+          "read access to the target codebase",
+          "target Git repository"
+        ]
+      }
     },
     {
       "kind": "skill",

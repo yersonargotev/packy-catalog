@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "addy",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "description": "Addy agent skills",
   "selectable": true,
   "surfaces": [
@@ -1235,6 +1235,13 @@
         "id": "addy-agent-skills",
         "path": "skills/browser-testing-with-devtools",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "browser",
+          "chrome devtools mcp server"
+        ]
       }
     },
     {
@@ -1458,6 +1465,12 @@
         "id": "addy-agent-skills",
         "path": "skills/code-simplification",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "code to simplify, inline or in the target codebase"
+        ]
       }
     },
     {
@@ -1711,6 +1724,12 @@
         "id": "addy-agent-skills",
         "path": "skills/context-engineering",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target codebase"
+        ]
       }
     },
     {
@@ -1838,7 +1857,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target Git repository",
+          "writable target directory"
+        ]
+      }
     },
     {
       "bindings": [
@@ -2134,6 +2160,13 @@
         "id": "addy-agent-skills",
         "path": "skills/performance-optimization",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target codebase",
+          "runnable target application for measurement"
+        ]
       }
     },
     {
