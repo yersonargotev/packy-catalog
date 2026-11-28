@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "emil",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "Emil Kowalski skills for UI design, web and Expo animation, mobile polish, Swift, and frontend libraries",
   "selectable": true,
   "surfaces": [
@@ -79,7 +79,13 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -132,7 +138,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "Expo or React Native target project",
+          "real device release build for feel checks",
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -185,7 +199,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -297,7 +315,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -334,7 +356,93 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "emil:animate"
+          },
+          {
+            "type": "skill",
+            "target": "emil:animate-expo"
+          },
+          {
+            "type": "skill",
+            "target": "emil:animation-performance"
+          },
+          {
+            "type": "skill",
+            "target": "emil:animation-vocabulary"
+          },
+          {
+            "type": "skill",
+            "target": "emil:apple-design"
+          },
+          {
+            "type": "skill",
+            "target": "emil:ask-sonner"
+          },
+          {
+            "type": "skill",
+            "target": "emil:break-ui"
+          },
+          {
+            "type": "skill",
+            "target": "emil:choreograph"
+          },
+          {
+            "type": "skill",
+            "target": "emil:emil-design-eng"
+          },
+          {
+            "type": "skill",
+            "target": "emil:find-animation-opportunities"
+          },
+          {
+            "type": "skill",
+            "target": "emil:gestures"
+          },
+          {
+            "type": "skill",
+            "target": "emil:improve-animations"
+          },
+          {
+            "type": "skill",
+            "target": "emil:learn-taste"
+          },
+          {
+            "type": "skill",
+            "target": "emil:mobile-native"
+          },
+          {
+            "type": "skill",
+            "target": "emil:pick-ui-library"
+          },
+          {
+            "type": "skill",
+            "target": "emil:prototype"
+          },
+          {
+            "type": "skill",
+            "target": "emil:remove-animations"
+          },
+          {
+            "type": "skill",
+            "target": "emil:review-animations"
+          },
+          {
+            "type": "skill",
+            "target": "emil:write-swift"
+          }
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -444,7 +552,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user selection before fixing reported breaks",
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -497,7 +612,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -552,7 +671,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -607,7 +730,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
@@ -655,7 +782,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -706,7 +839,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "background subagent and isolated Git worktree for execute mode",
+          "writable plan directory in the target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -812,7 +952,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "real mobile hardware for verification",
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -908,7 +1055,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "browser to view the variant picker",
+          "user choice of variant before promotion",
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -961,7 +1116,14 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user approval before removing a dependency",
+          "writable target project"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -1009,7 +1171,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "kind": "skill",
