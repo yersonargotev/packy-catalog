@@ -1,10 +1,10 @@
 {
-  "version": "v0.2.34",
-  "source_commit": "d4220313a342ad601c45e7d22ff774322801cdca",
+  "version": "v0.2.40",
+  "source_commit": "4fd67d97e594274e35f8d3185a6088dff1e4c4d5",
   "artifacts": {
-    "darwin_amd64": "6e3696c3f73d8c433170b5960e9c558a98899c15c00248b9028fffb3187e443a",
-    "darwin_arm64": "5b3b568c3d71a95783d286d008e1889f839ffa175c9091023663b18156623947",
-    "linux_amd64": "43b4228d41396ed81129f37510ceecaee5ebfbbf8dd817284a319e5fd59113e3",
-    "linux_arm64": "b66d4d3de8204fb1b5016df32d7a645d2419ee6133c1f8a22608ba07ce96dbc8"
+    "darwin_amd64": "62c8aefbca95363112f7293566c99ac2476cb61dc8ebf519f69bd4caf38f0b31",
+    "darwin_arm64": "dbb9714bca8cf7546efc68baced234252fac28cc3615e7dbd32ad14998dbab29",
+    "linux_amd64": "5a2d9436f7140999441c8a53ceab53e9841c30fe77aa4bb77c7dc7c46ddb2513",
+    "linux_arm64": "006248a092128f26c4ad3d8337f51a4c8d31005385defc2de34de1721f6b3abf"
   }
 }
