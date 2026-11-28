@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "orchestrate",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Coordinate focused Codex subagents",
   "selectable": true,
   "surfaces": [
@@ -78,7 +78,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "agent runtime with a subagent delegation tool"
+        ]
+      }
     }
   ]
 }

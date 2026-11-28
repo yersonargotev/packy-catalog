@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "claude",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Portable HTML explanation and planning skills from the Claude community repository",
   "selectable": true,
   "surfaces": [
@@ -135,7 +135,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "writable target directory"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -193,7 +199,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "Node.js",
+          "read access to the target codebase",
+          "writable target directory"
+        ]
+      }
     }
   ]
 }

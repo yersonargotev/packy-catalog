@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "humanlayer",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "HumanLayer skills for visual explanations, pull requests, React types, and agentic workflows",
   "selectable": true,
   "surfaces": [
@@ -145,7 +145,16 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "coding agent CLI and CI credentials",
+          "read access to the target codebase",
+          "user answers and final design confirmation",
+          "writable target repository"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -198,7 +207,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target CLAUDE.md file"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -251,7 +266,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target codebase",
+          "repository typecheck commands",
+          "writable target React codebase"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -297,7 +320,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "optional writable location for a focused HTML file"
+        ]
+      }
     },
     {
       "kind": "skill",

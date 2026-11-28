@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "cursor-team-kit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cursor Team Kit skills for removing code slop and driving local CLI and UI harnesses",
   "selectable": true,
   "surfaces": [
@@ -76,7 +76,14 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "local shell with tmux or a pty runtime",
+          "target CLI or TUI command"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -113,7 +120,14 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "browser",
+          "locally runnable target app"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -150,7 +164,13 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target Git repository"
+        ]
+      }
     }
   ]
 }

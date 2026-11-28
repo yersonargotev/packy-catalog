@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "web",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "Web automation and React engineering skills",
   "selectable": true,
   "surfaces": [
@@ -103,7 +103,13 @@
           "capabilities": []
         }
       ],
-      "surface_exclusions": []
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "agent-browser CLI with an installed Chrome/Chromium browser"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -156,7 +162,13 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target codebase"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -210,6 +222,12 @@
           "roles": []
         }
       ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target codebase"
+        ]
+      },
       "variants": [
         {
           "surface": "agents",
