@@ -1144,15 +1144,19 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/accessibility-engineering",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
       },
       "on_demand": {
         "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
         "prerequisites": [
           "Node.js with npx and network access for the pinned audit tools",
           "browser and screen reader for manual checks",
           "running target application URL",
           "writable target project for remediation"
+        ],
+        "reference_files": [
+          "ACCESS.md"
         ],
         "dependencies": [
           {
@@ -1656,15 +1660,19 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/constraint-driven-development",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
       },
       "on_demand": {
         "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
         "prerequisites": [
           "package manager access to install selected checkers",
           "running target URL for accessibility and performance dimensions",
           "user answers to the intake questions",
           "writable target Git repository"
+        ],
+        "reference_files": [
+          "ACCESS.md"
         ],
         "dependencies": [
           {
@@ -1851,13 +1859,17 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/debugging-and-error-recovery",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
       },
       "on_demand": {
         "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
         "prerequisites": [
           "target project runtime and test commands",
           "writable target project"
+        ],
+        "reference_files": [
+          "ACCESS.md"
         ],
         "dependencies": [
           {
@@ -2179,13 +2191,17 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/incremental-implementation",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
       },
       "on_demand": {
         "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
         "prerequisites": [
           "runnable target test and build commands",
           "writable target Git repository"
+        ],
+        "reference_files": [
+          "ACCESS.md"
         ],
         "dependencies": [
           {
@@ -2936,13 +2952,17 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/spec-driven-development",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
       },
       "on_demand": {
         "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
         "prerequisites": [
           "user answers and approval at each phase gate",
           "writable target repository"
+        ],
+        "reference_files": [
+          "ACCESS.md"
         ],
         "dependencies": [
           {
