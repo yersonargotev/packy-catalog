@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "humanlayer",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "HumanLayer skills for visual explanations, pull requests, React types, and agentic workflows",
   "selectable": true,
   "surfaces": [
@@ -92,7 +92,18 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "GitHub Actions and push access in the target repository for the dry run",
+          "YAML parser for workflow validation",
+          "coding agent credentials for a CI secret",
+          "read access to the target codebase",
+          "user answers to setup questions",
+          "writable target repository"
+        ]
+      }
     },
     {
       "kind": "skill",
@@ -379,7 +390,15 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "GitHub CLI authenticated with push and pull request access",
+          "explicit user invocation by name",
+          "writable target Git repository"
+        ]
+      }
     }
   ]
 }

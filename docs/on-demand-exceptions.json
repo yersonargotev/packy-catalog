@@ -32,8 +32,6 @@
     "addy:using-agent-skills": "Pending Pack review (#159): uses native templates or requires; needs a reviewed entry document.",
     "addy:webperf": "Pending Pack review (#159): uses native templates or requires; needs a reviewed entry document.",
     "argote:issue-delivery": "Pending Pack review (#159): requires matty:tdd and matty:code-review at runtime.",
-    "humanlayer:build-iterated-agentic-loop": "Pending Pack review (#159): references other skills; needs declared dependencies and an access document.",
-    "humanlayer:visual-pr": "Pending Pack review (#159): references other skills; needs declared dependencies and an access document.",
     "ponytail:ponytail-audit": "Pending Pack review (#159): references other skills; needs declared dependencies and an access document.",
     "ponytail:ponytail-debt": "Pending Pack review (#159): references other skills; needs declared dependencies and an access document.",
     "ponytail:ponytail-gain": "Pending Pack review (#159): references other skills; needs declared dependencies and an access document.",
