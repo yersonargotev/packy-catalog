@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "argote",
-  "version": "5.3.0",
+  "version": "5.4.0",
   "description": "Yerson Argote's engineering, communication, and issue-delivery workflows",
   "selectable": true,
   "surfaces": [
@@ -245,7 +245,30 @@
           "reason": "This delivery workflow retains its reviewed Codex-only availability."
         }
       ],
-      "plugin_exports": []
+      "plugin_exports": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "consumer-owned docs/agents/issue-tracker.md and docs/agents/triage-labels.md in the target repository",
+          "explicit user request naming one ready issue",
+          "issue tracker, CI and protected merge access for the target repository",
+          "writable target Git repository"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "matty:code-review"
+          },
+          {
+            "type": "skill",
+            "target": "matty:tdd"
+          }
+        ]
+      }
     }
   ]
 }
