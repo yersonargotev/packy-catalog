@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "addy",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "description": "Addy agent skills",
   "selectable": true,
   "surfaces": [
@@ -1145,6 +1145,21 @@
         "id": "addy-agent-skills",
         "path": "skills/accessibility-engineering",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "Node.js with npx and network access for the pinned audit tools",
+          "browser and screen reader for manual checks",
+          "running target application URL",
+          "writable target project for remediation"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:frontend-ui-engineering"
+          }
+        ]
       }
     },
     {
@@ -1198,7 +1213,11 @@
           "references": [],
           "roles": []
         }
-      ]
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "bindings": [
@@ -1354,6 +1373,19 @@
         "id": "addy-agent-skills",
         "path": "commands/build.toml",
         "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "Git target repository with a clean baseline for autonomous mode",
+          "runnable target test and build commands",
+          "user approval of the plan before autonomous execution",
+          "writable target project"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ]
       }
     },
     {
@@ -1391,6 +1423,13 @@
         "id": "addy-agent-skills",
         "path": "skills/ci-cd-and-automation",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "CI provider access",
+          "writable target repository"
+        ]
       }
     },
     {
@@ -1428,6 +1467,13 @@
         "id": "addy-agent-skills",
         "path": "skills/code-review-and-quality",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "clean checkout of the reviewed ref with runnable tests",
+          "user approval before deleting dead code"
+        ]
       }
     },
     {
@@ -1563,6 +1609,17 @@
         "id": "addy-agent-skills",
         "path": "commands/code-simplify.toml",
         "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "runnable target test and build commands",
+          "writable target project"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ]
       }
     },
     {
@@ -1600,6 +1657,21 @@
         "id": "addy-agent-skills",
         "path": "skills/constraint-driven-development",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "package manager access to install selected checkers",
+          "running target URL for accessibility and performance dimensions",
+          "user answers to the intake questions",
+          "writable target Git repository"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:interview-me"
+          }
+        ]
       }
     },
     {
@@ -1687,6 +1759,19 @@
         "id": "addy-agent-skills",
         "path": "commands/constraints.toml",
         "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "package manager access to install selected checkers",
+          "running target URL for accessibility and performance dimensions",
+          "user answers to at most four intake questions",
+          "writable target Git repository"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ]
       }
     },
     {
@@ -1767,6 +1852,19 @@
         "id": "addy-agent-skills",
         "path": "skills/debugging-and-error-recovery",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target project runtime and test commands",
+          "writable target project"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:test-driven-development"
+          }
+        ]
       }
     },
     {
@@ -1804,6 +1902,13 @@
         "id": "addy-agent-skills",
         "path": "skills/deprecation-and-migration",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "consumer usage evidence before removal",
+          "writable target project"
+        ]
       }
     },
     {
@@ -1901,6 +2006,13 @@
         "id": "addy-agent-skills",
         "path": "skills/doubt-driven-development",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "fresh-context reviewer subagent spawned from the main session",
+          "user authorization before any external cross-model CLI review"
+        ]
       }
     },
     {
@@ -1938,6 +2050,12 @@
         "id": "addy-agent-skills",
         "path": "skills/frontend-ui-engineering",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "writable target project"
+        ]
       }
     },
     {
@@ -1975,6 +2093,12 @@
         "id": "addy-agent-skills",
         "path": "skills/git-workflow-and-versioning",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "writable target Git repository"
+        ]
       }
     },
     {
@@ -2012,6 +2136,13 @@
         "id": "addy-agent-skills",
         "path": "skills/idea-refine",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user answers and confirmation of the final direction",
+          "writable target project when saving the one-pager"
+        ]
       }
     },
     {
@@ -2049,6 +2180,19 @@
         "id": "addy-agent-skills",
         "path": "skills/incremental-implementation",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "runnable target test and build commands",
+          "writable target Git repository"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:test-driven-development"
+          }
+        ]
       }
     },
     {
@@ -2086,6 +2230,13 @@
         "id": "addy-agent-skills",
         "path": "skills/interview-me",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user answers and explicit intent confirmation",
+          "writable target project when saving the confirmed intent"
+        ]
       }
     },
     {
@@ -2123,6 +2274,13 @@
         "id": "addy-agent-skills",
         "path": "skills/observability-and-instrumentation",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "staging environment and telemetry backend access for verification",
+          "writable target project"
+        ]
       }
     },
     {
@@ -2254,6 +2412,17 @@
         "id": "addy-agent-skills",
         "path": "commands/planning.toml",
         "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "user review of the plan",
+          "writable target project"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ]
       }
     },
     {
@@ -2291,6 +2460,13 @@
         "id": "addy-agent-skills",
         "path": "skills/planning-and-task-breakdown",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user approval of the plan before implementation",
+          "writable target project"
+        ]
       }
     },
     {
@@ -2430,6 +2606,13 @@
         "id": "addy-agent-skills",
         "path": "skills/security-and-hardening",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target project package manager for the native dependency audit",
+          "user approval before ask-first security changes"
+        ]
       }
     },
     {
@@ -2569,6 +2752,12 @@
         "id": "addy-agent-skills",
         "path": "skills/shipping-and-launch",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "deployment and monitoring access for the target service"
+        ]
       }
     },
     {
@@ -2606,6 +2795,13 @@
         "id": "addy-agent-skills",
         "path": "skills/source-driven-development",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "web access to official documentation",
+          "writable target project"
+        ]
       }
     },
     {
@@ -2693,6 +2889,17 @@
         "id": "addy-agent-skills",
         "path": "commands/spec.toml",
         "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "user answers and confirmation before proceeding",
+          "writable target project"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ]
       }
     },
     {
@@ -2730,6 +2937,31 @@
         "id": "addy-agent-skills",
         "path": "skills/spec-driven-development",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user answers and approval at each phase gate",
+          "writable target repository"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:context-engineering"
+          },
+          {
+            "type": "skill",
+            "target": "addy:incremental-implementation"
+          },
+          {
+            "type": "skill",
+            "target": "addy:planning-and-task-breakdown"
+          },
+          {
+            "type": "skill",
+            "target": "addy:test-driven-development"
+          }
+        ]
       }
     },
     {
@@ -2864,6 +3096,13 @@
         "id": "addy-agent-skills",
         "path": "skills/test-driven-development",
         "relationship": "exact-copy"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "target project test commands",
+          "writable target project"
+        ]
       }
     },
     {
@@ -2945,7 +3184,117 @@
       "origin": {
         "id": "addy-agent-skills",
         "path": "skills/using-agent-skills",
-        "relationship": "exact-copy"
+        "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "addy:accessibility-engineering"
+          },
+          {
+            "type": "skill",
+            "target": "addy:api-and-interface-design"
+          },
+          {
+            "type": "skill",
+            "target": "addy:browser-testing-with-devtools"
+          },
+          {
+            "type": "skill",
+            "target": "addy:ci-cd-and-automation"
+          },
+          {
+            "type": "skill",
+            "target": "addy:code-review-and-quality"
+          },
+          {
+            "type": "skill",
+            "target": "addy:code-simplification"
+          },
+          {
+            "type": "skill",
+            "target": "addy:constraint-driven-development"
+          },
+          {
+            "type": "skill",
+            "target": "addy:context-engineering"
+          },
+          {
+            "type": "skill",
+            "target": "addy:debugging-and-error-recovery"
+          },
+          {
+            "type": "skill",
+            "target": "addy:deprecation-and-migration"
+          },
+          {
+            "type": "skill",
+            "target": "addy:documentation-and-adrs"
+          },
+          {
+            "type": "skill",
+            "target": "addy:doubt-driven-development"
+          },
+          {
+            "type": "skill",
+            "target": "addy:frontend-ui-engineering"
+          },
+          {
+            "type": "skill",
+            "target": "addy:git-workflow-and-versioning"
+          },
+          {
+            "type": "skill",
+            "target": "addy:idea-refine"
+          },
+          {
+            "type": "skill",
+            "target": "addy:incremental-implementation"
+          },
+          {
+            "type": "skill",
+            "target": "addy:interview-me"
+          },
+          {
+            "type": "skill",
+            "target": "addy:observability-and-instrumentation"
+          },
+          {
+            "type": "skill",
+            "target": "addy:performance-optimization"
+          },
+          {
+            "type": "skill",
+            "target": "addy:planning-and-task-breakdown"
+          },
+          {
+            "type": "skill",
+            "target": "addy:security-and-hardening"
+          },
+          {
+            "type": "skill",
+            "target": "addy:shipping-and-launch"
+          },
+          {
+            "type": "skill",
+            "target": "addy:source-driven-development"
+          },
+          {
+            "type": "skill",
+            "target": "addy:spec-driven-development"
+          },
+          {
+            "type": "skill",
+            "target": "addy:test-driven-development"
+          }
+        ]
       }
     },
     {
