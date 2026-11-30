@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "pstack",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "description": "Apply pstack's reviewed portable engineering workflows and principles",
   "selectable": true,
   "surfaces": [
@@ -734,7 +734,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/bro",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/bro",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -845,7 +851,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/correct",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/correct",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -1507,7 +1519,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/in-your-own-words",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/in-your-own-words",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3236,7 +3254,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-boundary-discipline",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-boundary-discipline",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3432,7 +3456,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-encode-lessons-in-structure",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-encode-lessons-in-structure",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3541,7 +3571,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-exhaust-the-design-space",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-exhaust-the-design-space",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3650,7 +3686,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-experience-first",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-experience-first",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3860,7 +3902,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-fix-root-causes",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-fix-root-causes",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -3969,7 +4017,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-foundational-thinking",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-foundational-thinking",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4078,7 +4132,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-guard-the-context-window",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-guard-the-context-window",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4187,7 +4247,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-laziness-protocol",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-laziness-protocol",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4296,7 +4362,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-make-operations-idempotent",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-make-operations-idempotent",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4405,7 +4477,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-migrate-callers-then-delete-legacy-apis",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-migrate-callers-then-delete-legacy-apis",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4601,7 +4679,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-model-the-domain",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-model-the-domain",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4710,7 +4794,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-never-block-on-the-human",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-never-block-on-the-human",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -4819,7 +4909,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-outcome-oriented-execution",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-outcome-oriented-execution",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -5015,7 +5111,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-redesign-from-first-principles",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-redesign-from-first-principles",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -5124,7 +5226,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-separate-before-serializing-shared-state",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-separate-before-serializing-shared-state",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -5320,7 +5428,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-subtract-before-you-add",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-subtract-before-you-add",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -5429,7 +5543,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/principle-test-behavior-not-implementation",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/principle-test-behavior-not-implementation",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -6037,7 +6157,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/sharpen",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/sharpen",
+                "relationship": "adapted"
+              }
             }
           ]
         },
@@ -6916,7 +7042,13 @@
                 "A compatible Codex client"
               ],
               "references": [],
-              "roles": []
+              "roles": [],
+              "source": "skills/plugin/codex/unslop",
+              "origin": {
+                "id": "cursor-plugins",
+                "path": "pstack/skills/unslop",
+                "relationship": "adapted"
+              }
             }
           ]
         },
