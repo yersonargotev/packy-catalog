@@ -16,6 +16,11 @@ The manifest selects the reviewed source for that surface.
   `in-your-own-words`, `ketchup`, `reframe`, `sharpen`, `tdd`, `teach`,
   `technical-writing` and `unslop`.
 - `packs/pstack/skills/statechart` contains a shared portable adaptation.
+- `packs/pstack/skills/plugin/<host>/<id>` contains a plugin export source. A
+  shared tree that keeps Claude's `disable-model-invocation` uses
+  `plugin/codex/<id>` for its `agent-plugins` export. That copy differs only by
+  omitting the field, which the Agent Plugins format rejects. Update it together
+  with its shared tree.
 
 The former `skills/codex` directory is now `skills/agents`. This aligns source
 paths with Packy's supported surface name. Some Agents workflows still require
