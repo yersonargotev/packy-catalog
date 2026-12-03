@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "argote",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Yerson Argote's engineering, communication, and issue-delivery workflows",
   "selectable": true,
   "surfaces": [
@@ -74,6 +74,49 @@
       "conflicts": [],
       "bindings": [],
       "surface_exclusions": []
+    },
+    {
+      "description": "Rewrites a prompt into its most ambitious version that can still be checked",
+      "kind": "skill",
+      "id": "delulu",
+      "source": "skills/productivity/delulu",
+      "requires": [],
+      "conflicts": [],
+      "notices": [],
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "delulu",
+          "invocation": "$delulu",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "delulu",
+          "invocation": "/delulu",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "claude-plugin",
+          "name": "delulu",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": []
+      }
     },
     {
       "description": "Re-explains the last point in neutral Spanish when it did not land",
