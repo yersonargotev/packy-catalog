@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "matty",
-  "version": "5.0.2",
+  "version": "5.1.0",
   "description": "Matty workflow",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "mattpocock-skills",
       "repository": "mattpocock/skills",
-      "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e"
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"
     }
   ],
   "resources": [
@@ -962,6 +962,77 @@
           }
         ]
       }
+    },
+    {
+      "bindings": [
+        {
+          "invocation": "perfect-docs",
+          "mode": "native",
+          "name": "perfect-docs",
+          "projection": "skill",
+          "sharing": "exclusive",
+          "surface": "agents",
+          "capabilities": []
+        },
+        {
+          "invocation": "perfect-docs",
+          "mode": "native",
+          "name": "perfect-docs",
+          "projection": "skill",
+          "sharing": "exclusive",
+          "surface": "claude",
+          "capabilities": []
+        }
+      ],
+      "description": "Defines the target state of a library documentation site and audits gaps against it",
+      "id": "perfect-docs",
+      "kind": "skill",
+      "requires": [],
+      "source": "skills/in-progress/perfect-docs",
+      "surface_exclusions": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "mattpocock-skills",
+        "path": "skills/in-progress/perfect-docs",
+        "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "library source and its documentation site",
+          "project-chosen CI tooling for the automated checks"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": []
+      },
+      "plugin_exports": [
+        {
+          "format": "agent-plugins",
+          "name": "perfect-docs",
+          "prerequisites": [
+            "library source and its documentation site",
+            "project-chosen CI tooling for the automated checks"
+          ],
+          "references": [],
+          "roles": []
+        },
+        {
+          "format": "claude-plugin",
+          "name": "perfect-docs",
+          "prerequisites": [
+            "library source and its documentation site",
+            "project-chosen CI tooling for the automated checks"
+          ],
+          "references": [],
+          "roles": []
+        }
+      ]
     },
     {
       "bindings": [
