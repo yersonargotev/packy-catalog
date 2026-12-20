@@ -106,9 +106,9 @@ an exact upstream checkout:
 python3 -B scripts/probes/pstack-statechart.py --upstream /path/to/cursor-plugins
 ```
 
-This compares the checkout commit, all 410 upstream file hashes and modes, the
-32 retained original files, the production package metadata, and the shared
-source contract. Runtime execution and TLC availability remain separate checks.
+This compares the checkout commit, all 498 upstream file hashes and modes, the
+54 retained original files, the production package metadata, and the shared
+source contract. Runtime execution and TLC and Lean availability remain separate checks.
 
 Bun is required for the helper probe's execution checks. They do not run
 through ordinary catalog validation.

@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "pstack",
-  "version": "6.3.1",
+  "version": "6.4.0",
   "description": "Apply pstack's reviewed portable engineering workflows and principles",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "cursor-plugins",
       "repository": "cursor/plugins",
-      "commit": "41e400932eca14f289e7db717a70455256b6d388"
+      "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3"
     }
   ],
   "resources": [
@@ -2419,6 +2419,125 @@
               {
                 "type": "skill",
                 "target": "pstack:why"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "no-prose",
+      "source": "skills/no-prose",
+      "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose.",
+      "requires": [
+        "skill:poteto-mode",
+        "skill:principle-encode-lessons-in-structure"
+      ],
+      "conflicts": [],
+      "notices": [
+        "notice:pstack-mit"
+      ],
+      "origin": {
+        "id": "cursor-plugins",
+        "path": "pstack/skills/no-prose",
+        "relationship": "exact-copy"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "no-prose",
+          "invocation": "$no-prose",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "no-prose",
+          "invocation": "no-prose",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "variants": [
+        {
+          "surface": "agents",
+          "source": "skills/shared/no-prose",
+          "origin": {
+            "id": "cursor-plugins",
+            "path": "pstack/skills/no-prose",
+            "relationship": "adapted"
+          },
+          "notices": [
+            "notice:pstack-mit"
+          ],
+          "requires": [
+            "skill:poteto-mode",
+            "skill:principle-encode-lessons-in-structure"
+          ],
+          "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for $no-prose or /no-prose.",
+          "on_demand": {
+            "protocol": "skill-tree-v1",
+            "entry_document": "ACCESS.md",
+            "prerequisites": [
+              "Codex-specific workflow: compatible client capabilities and authorization are required; the Agents convention alone does not provide them",
+              "authorized target repository and its agent-facing docs, rules and skills; project compiler/lint/test interfaces for new checks",
+              "for the ablation step: isolated clean checkouts per replicate, host subagents, readable run transcripts and a judge model from another vendor; missing capabilities are reported"
+            ],
+            "reference_files": [
+              "ACCESS.md"
+            ],
+            "dependencies": [
+              {
+                "type": "skill",
+                "target": "pstack:poteto-mode"
+              },
+              {
+                "type": "skill",
+                "target": "pstack:principle-encode-lessons-in-structure"
+              }
+            ]
+          }
+        },
+        {
+          "surface": "claude",
+          "source": "skills/shared/no-prose",
+          "origin": {
+            "id": "cursor-plugins",
+            "path": "pstack/skills/no-prose",
+            "relationship": "adapted"
+          },
+          "notices": [
+            "notice:pstack-mit"
+          ],
+          "requires": [
+            "skill:poteto-mode",
+            "skill:principle-encode-lessons-in-structure"
+          ],
+          "description": "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for $no-prose or /no-prose.",
+          "on_demand": {
+            "protocol": "skill-tree-v1",
+            "entry_document": "ACCESS.md",
+            "prerequisites": [
+              "authorized target repository and its agent-facing docs, rules and skills; project compiler/lint/test interfaces for new checks",
+              "for the ablation step: isolated clean checkouts per replicate, host subagents, readable run transcripts and a judge model from another vendor; missing capabilities are reported"
+            ],
+            "reference_files": [
+              "ACCESS.md"
+            ],
+            "dependencies": [
+              {
+                "type": "skill",
+                "target": "pstack:poteto-mode"
+              },
+              {
+                "type": "skill",
+                "target": "pstack:principle-encode-lessons-in-structure"
               }
             ]
           }
@@ -6325,7 +6444,7 @@
       "kind": "skill",
       "id": "statechart",
       "source": "skills/statechart",
-      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
+      "description": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -6361,9 +6480,10 @@
         "protocol": "skill-tree-v1",
         "entry_document": "ACCESS.md",
         "prerequisites": [
+          "Lean and Lake v4.34.1 via existing LEAN_SYSROOT/PATH or installed mise with authorized first-run download, and a Lake package copied into owned scratch, for Lean 4 proofs",
           "Pele 1.9.0 and separate writable dependency space for optional SVG rendering",
           "TLC and Java 11+ via existing TLA2TOOLS/JAVA or installed mise with authorized first-run network/setup",
-          "absolute model/config/view inputs and explicit new or empty output in separate owned writable scratch",
+          "absolute model/proof/config/view inputs and explicit new or empty output in separate owned writable scratch",
           "supported TypeScript runtime: Node 22.18 to 22.x, Node 23.6+, Bun 1.1.5+, or Deno 2+"
         ],
         "reference_files": [
