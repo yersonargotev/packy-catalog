@@ -21,7 +21,7 @@ from content_probe_process import run_child
 ROOT = Path(__file__).resolve().parents[2]
 SURFACES = ("codex", "claude", "opencode")
 SKILL_DIRECTORIES = {"codex": ".agents/skills", "claude": ".claude/skills", "opencode": ".opencode/skills"}
-SKILLS = ("ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help")
+SKILLS = ("ponytail", "ponytail-review", "ponytail-audit", "ponytail-debt", "ponytail-gain", "ponytail-help", "ponytail-task-to-pr")
 
 
 def require(condition, message):

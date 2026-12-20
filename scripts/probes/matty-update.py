@@ -77,30 +77,30 @@ def check_surface(probe, manifest, surface):
                        "wrong Matty retained resource identity")
         legacy.assert_skill_content(descriptors, manifest)
         snapshots.add(report["snapshot_id"])
-        if name == "chief-of-staff":
+        if name == "ea":
             legacy.require(set(descriptors) == {"matty:" + skill for skill in (
-                "chief-of-staff", "implement-spec", "retro", "to-spec", "to-tickets",
+                "ea", "implement-spec", "retro", "to-spec", "to-tickets",
                 "code-review", "tdd", "codebase-design", "writing-for-agents")},
-                "chief-of-staff procedure closure differs: " + ", ".join(sorted(descriptors)))
+                "ea procedure closure differs: " + ", ".join(sorted(descriptors)))
             entry = Path(report["entry_document"]).read_text()
             legacy.require("Look for a shared wiki first" in entry
                            and "about one in five" in entry
                            and "decide yourself which candidates" in entry
                            and "../retro/SKILL.md" not in entry,
-                           "chief-of-staff access lost shared wiki or procedure adaptation")
-            retained = probe.candidate(workspace, ["get", "skill", "matty:chief-of-staff", "--surface", surface,
+                           "ea access lost shared wiki or procedure adaptation")
+            retained = probe.candidate(workspace, ["get", "skill", "matty:ea", "--surface", surface,
                                                    "--snapshot", report["snapshot_id"], "--json"])
             legacy.require(retained["snapshot_id"] == report["snapshot_id"]
                            and Path(retained["entry_document"]).read_bytes() == Path(report["entry_document"]).read_bytes(),
-                           "chief-of-staff explicit retained access differs")
+                           "ea explicit retained access differs")
     legacy.require(len(snapshots) == 1, "access mixed snapshots")
     assert_installation_preserved(installed, legacy.installation_state(workspace))
     before_export = legacy.tree(workspace)
     exports = {}
-    for name in ("chief-of-staff", "software-factory"):
+    for name in ("ea", "software-factory"):
         output = probe.root / (surface + "-" + name + "-plugin")
         args = ["export", "matty", "--surface", surface, "--skill", name, "--output", str(output), "--json"]
-        if name == "chief-of-staff" or surface == "agents":
+        if name == "ea" or surface == "agents":
             stdout, stderr = probe.candidate(workspace, args, failure=True)
             legacy.require(name in stdout + stderr and not output.exists(),
                            "unsupported plugin selection did not fail without output: " + name)

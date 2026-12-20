@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "matty",
-  "version": "5.1.0",
+  "version": "6.0.0",
   "description": "Matty workflow",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "mattpocock-skills",
       "repository": "mattpocock/skills",
-      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf"
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
     }
   ],
   "resources": [
@@ -108,76 +108,6 @@
           "ACCESS.md"
         ],
         "dependencies": []
-      }
-    },
-    {
-      "bindings": [
-        {
-          "invocation": "chief-of-staff",
-          "mode": "native",
-          "name": "chief-of-staff",
-          "projection": "skill",
-          "sharing": "exclusive",
-          "surface": "agents",
-          "capabilities": []
-        },
-        {
-          "invocation": "chief-of-staff",
-          "mode": "native",
-          "name": "chief-of-staff",
-          "projection": "skill",
-          "sharing": "exclusive",
-          "surface": "claude",
-          "capabilities": []
-        }
-      ],
-      "description": "Experimental, explicitly invoked delegation of work to fresh subagents with a dated persistent wiki",
-      "id": "chief-of-staff",
-      "kind": "skill",
-      "requires": [],
-      "source": "skills/in-progress/chief-of-staff",
-      "surface_exclusions": [],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "mattpocock-skills",
-        "path": "skills/in-progress/chief-of-staff",
-        "relationship": "adapted"
-      },
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "entry_document": "ACCESS.md",
-        "prerequisites": [
-          "access to primary subagent session evidence for retrospectives",
-          "background subagents with fresh contexts",
-          "configured issue tracker and user-approved planning decisions for large-work delivery",
-          "explicit user invocation of this experimental workflow",
-          "host scheduling support and user authorization for any accepted recurring job",
-          "writable shared wiki following its conventions, or user-agreed location before creating one"
-        ],
-        "reference_files": [
-          "ACCESS.md"
-        ],
-        "dependencies": [
-          {
-            "type": "skill",
-            "target": "matty:implement-spec"
-          },
-          {
-            "type": "skill",
-            "target": "matty:retro"
-          },
-          {
-            "type": "skill",
-            "target": "matty:to-spec"
-          },
-          {
-            "type": "skill",
-            "target": "matty:to-tickets"
-          }
-        ]
       }
     },
     {
@@ -484,6 +414,76 @@
           "roles": []
         }
       ]
+    },
+    {
+      "bindings": [
+        {
+          "invocation": "ea",
+          "mode": "native",
+          "name": "ea",
+          "projection": "skill",
+          "sharing": "exclusive",
+          "surface": "agents",
+          "capabilities": []
+        },
+        {
+          "invocation": "ea",
+          "mode": "native",
+          "name": "ea",
+          "projection": "skill",
+          "sharing": "exclusive",
+          "surface": "claude",
+          "capabilities": []
+        }
+      ],
+      "description": "Experimental, explicitly invoked executive assistant that delegates work to fresh subagents and remembers what it learns in a dated wiki",
+      "id": "ea",
+      "kind": "skill",
+      "requires": [],
+      "source": "skills/in-progress/ea",
+      "surface_exclusions": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "mattpocock-skills",
+        "path": "skills/in-progress/ea",
+        "relationship": "adapted"
+      },
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "access to primary subagent session evidence for retrospectives",
+          "background subagents with fresh contexts",
+          "configured issue tracker and user-approved planning decisions for large-work delivery",
+          "explicit user invocation of this experimental workflow",
+          "host scheduling support and user authorization for any accepted recurring job",
+          "writable shared wiki following its conventions, or user-agreed location before creating one"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "matty:implement-spec"
+          },
+          {
+            "type": "skill",
+            "target": "matty:retro"
+          },
+          {
+            "type": "skill",
+            "target": "matty:to-spec"
+          },
+          {
+            "type": "skill",
+            "target": "matty:to-tickets"
+          }
+        ]
+      }
     },
     {
       "bindings": [
