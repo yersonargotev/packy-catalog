@@ -20,7 +20,9 @@ the manifests, resources, adaptations, provenance, and notices for:
 
 Argote includes the `issue-delivery` skill, adapted from Matt
 Pocock's implementation workflow. It requires the `tdd` and `code-review`
-skills from Matty at runtime. The standalone Engram and Issue Delivery Packs
+skills from Matty at runtime. Argote's `start` skill is the front door to Matt's
+flow: it checks the repository and setup, picks the on-ramp, and starts
+Matty's skills after the user agrees; it requires the Matty Pack at runtime. The standalone Engram and Issue Delivery Packs
 are no longer part of this catalog.
 
 Independent upstream products keep their own repositories and release

@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "id": "argote",
-  "version": "5.5.0",
-  "description": "Yerson Argote's engineering, communication, and issue-delivery workflows",
+  "version": "5.6.0",
+  "description": "Yerson Argote's engineering, communication, and issue-delivery workflows, plus a front door to Matt Pocock's skills flow",
   "selectable": true,
   "surfaces": [
     "agents",
@@ -309,6 +309,70 @@
           {
             "type": "skill",
             "target": "matty:tdd"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Front door to Matt Pocock's skills flow: checks the repo and setup, picks the on-ramp, and drives it after the user's yes; requires the matty Pack at runtime",
+      "kind": "skill",
+      "id": "start",
+      "source": "skills/engineering/start",
+      "requires": [],
+      "conflicts": [],
+      "notices": [],
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "start",
+          "invocation": "$start",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "start",
+          "invocation": "/start",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "claude-plugin",
+          "name": "start",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "user answers and approval before git init, repository creation and each skill it starts",
+          "writable target directory"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "matty:diagnosing-bugs"
+          },
+          {
+            "type": "skill",
+            "target": "matty:grill-with-docs"
+          },
+          {
+            "type": "skill",
+            "target": "matty:setup-matt-pocock-skills"
+          },
+          {
+            "type": "skill",
+            "target": "matty:wayfinder"
           }
         ]
       }
