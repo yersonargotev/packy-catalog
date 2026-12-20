@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "emil",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "description": "Emil Kowalski skills for UI design, web and Expo animation, mobile polish, Swift, and frontend libraries",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "emil-skills",
       "repository": "emilkowalski/skills",
-      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf"
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
     }
   ],
   "resources": [
@@ -419,6 +419,10 @@
           },
           {
             "type": "skill",
+            "target": "emil:interrupt-ui"
+          },
+          {
+            "type": "skill",
             "target": "emil:learn-taste"
           },
           {
@@ -440,6 +444,10 @@
           {
             "type": "skill",
             "target": "emil:review-animations"
+          },
+          {
+            "type": "skill",
+            "target": "emil:ui-research"
           },
           {
             "type": "skill",
@@ -916,6 +924,66 @@
     },
     {
       "kind": "skill",
+      "id": "interrupt-ui",
+      "source": "skills/interrupt-ui",
+      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+      "requires": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "emil-skills",
+        "path": "skills/interrupt-ui",
+        "relationship": "exact-copy"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "interrupt-ui",
+          "invocation": "interrupt-ui",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "interrupt-ui",
+          "invocation": "/interrupt-ui",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "agent-plugins",
+          "name": "interrupt-ui",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        },
+        {
+          "format": "claude-plugin",
+          "name": "interrupt-ui",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "running target app with demo data on a local or test environment",
+          "writable target project"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
       "id": "learn-taste",
       "source": "skills/learn-taste",
       "description": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
@@ -1241,6 +1309,65 @@
       "on_demand": {
         "protocol": "skill-tree-v1",
         "prerequisites": []
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ui-research",
+      "source": "skills/ui-research",
+      "description": "Research a UI question before building — open the products, open-source components, and docs that solve it best, measure what they do (states, keyboard, motion, copy), and turn it into one recommendation with exact values for this project. Can deliver the result as a handoff prompt for another agent. Use when the user asks to research a component, pattern, flow, or interaction, asks \"how do the best apps do this?\", wants references, prior art, or inspiration before designing, or asks for UI research to hand off. Not for research unrelated to interfaces. For building several versions to compare use prototype; for naming an effect use animation-vocabulary.",
+      "requires": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "emil-skills",
+        "path": "skills/ui-research",
+        "relationship": "exact-copy"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "ui-research",
+          "invocation": "ui-research",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "ui-research",
+          "invocation": "/ui-research",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "agent-plugins",
+          "name": "ui-research",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        },
+        {
+          "format": "claude-plugin",
+          "name": "ui-research",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "browser or web access to open and measure references"
+        ]
       }
     },
     {
