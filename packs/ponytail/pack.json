@@ -1,8 +1,8 @@
 {
   "schema_version": 3,
   "id": "ponytail",
-  "version": "3.2.0",
-  "description": "Ponytail 5 minimal-code guidance and six skills, adapted for Packy without plugin runtime hooks",
+  "version": "3.3.0",
+  "description": "Ponytail 5 minimal-code guidance and seven skills, adapted for Packy without plugin runtime hooks",
   "selectable": true,
   "surfaces": [
     "agents",
@@ -17,7 +17,7 @@
     {
       "id": "ponytail",
       "repository": "DietrichGebert/ponytail",
-      "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710"
+      "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
     }
   ],
   "resources": [
@@ -392,6 +392,64 @@
         "prerequisites": [
           "read access to the target codebase",
           "target Git repository"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "ponytail-task-to-pr",
+      "source": "skills/ponytail-task-to-pr",
+      "description": "Turn a task into a GitHub PR, then run fresh ponytail-review rounds and fix, answer and resolve findings until none are left; explicitly invoked",
+      "requires": [
+        "skill:ponytail-review"
+      ],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "ponytail",
+        "path": "skills/ponytail-task-to-pr",
+        "relationship": "adapted"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "ponytail-task-to-pr",
+          "invocation": "ponytail-task-to-pr",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "ponytail-task-to-pr",
+          "invocation": "/ponytail-task-to-pr",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "entry_document": "ACCESS.md",
+        "prerequisites": [
+          "Git CLI and a writable target GitHub repository",
+          "explicit user invocation and approval of the plan before pushing, opening the PR, and posting reviews on GitHub",
+          "fresh-context subagents or a headless agent CLI for independent review rounds",
+          "gh CLI signed in with permission to push, open PRs, and post and resolve review comments"
+        ],
+        "reference_files": [
+          "ACCESS.md"
+        ],
+        "dependencies": [
+          {
+            "type": "skill",
+            "target": "ponytail:ponytail-review"
+          }
         ]
       }
     }
