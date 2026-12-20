@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "warp",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "Warp common engineering and agent workflows",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "warp-common-skills",
       "repository": "warpdotdev/common-skills",
-      "commit": "8792394ff1b655e0af451b8fabb68ef0cfcbd208"
+      "commit": "9b5c6382de5459fcb7aeb9a8de4aa9bb9a821e9d"
     }
   ],
   "resources": [
@@ -108,6 +108,7 @@
             "protocol": "skill-tree-v1",
             "entry_document": "ACCESS.md",
             "prerequisites": [
+              "for Warp documentation work, the target warpdotdev/docs checkout with its AGENTS.md and canonical positioning, terminology and compliance guidance; docs work pauses if it is missing",
               "network access to the hosted Warp/Oz canonical brand source when performing branding; user retry/proceed decision if unavailable"
             ],
             "reference_files": [
@@ -133,6 +134,7 @@
             "protocol": "skill-tree-v1",
             "entry_document": "ACCESS.md",
             "prerequisites": [
+              "for Warp documentation work, the target warpdotdev/docs checkout with its AGENTS.md and canonical positioning, terminology and compliance guidance; docs work pauses if it is missing",
               "network access to the hosted Warp/Oz canonical brand source when performing branding; user retry/proceed decision if unavailable"
             ],
             "reference_files": [
@@ -147,6 +149,7 @@
           "format": "agent-plugins",
           "name": "brandalf",
           "prerequisites": [
+            "for Warp documentation work, the target warpdotdev/docs checkout with its AGENTS.md and canonical positioning, terminology and compliance guidance; docs work pauses if it is missing",
             "network access to the hosted Warp/Oz canonical brand source when performing branding; user retry/proceed decision if unavailable"
           ],
           "references": [],
@@ -156,6 +159,7 @@
           "format": "claude-plugin",
           "name": "brandalf",
           "prerequisites": [
+            "for Warp documentation work, the target warpdotdev/docs checkout with its AGENTS.md and canonical positioning, terminology and compliance guidance; docs work pauses if it is missing",
             "network access to the hosted Warp/Oz canonical brand source when performing branding; user retry/proceed decision if unavailable"
           ],
           "references": [],
@@ -1286,7 +1290,7 @@
       "kind": "skill",
       "id": "readout",
       "source": "skills/readout",
-      "description": "Produce a polished, self-contained HTML \"readout\" document under ~/.readouts (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works.",
+      "description": "Produce a polished, self-contained HTML \"readout\" document under ~/.readouts (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works. Use for personal or team readouts, not customer-facing Warp documentation pages.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -1331,7 +1335,7 @@
             "notice:mit"
           ],
           "requires": [],
-          "description": "Produce a polished, self-contained HTML \"readout\" document in an explicit writable output directory (personal ~/.readouts only when selected) (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works.",
+          "description": "Produce a polished, self-contained HTML \"readout\" document in an explicit writable output directory (personal ~/.readouts only when selected) (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works. Use for personal or team readouts, not customer-facing Warp documentation pages.",
           "on_demand": {
             "protocol": "skill-tree-v1",
             "entry_document": "ACCESS.md",
@@ -1357,7 +1361,7 @@
             "notice:mit"
           ],
           "requires": [],
-          "description": "Produce a polished, self-contained HTML \"readout\" document in an explicit writable output directory (personal ~/.readouts only when selected) (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works.",
+          "description": "Produce a polished, self-contained HTML \"readout\" document in an explicit writable output directory (personal ~/.readouts only when selected) (with an auto-maintained index page), either by snapshotting the findings accumulated in the current conversation or — when invoked fresh, e.g. \"/readout on how github webhook events are processed\" — by sharpening scope with clarifying questions and researching the codebase before documenting. The work runs in a child agent so the main conversation's context stays clean. Use whenever the user invokes /readout, says \"write this up\", \"turn this into a doc/page\", \"make a readout\", or asks for a readable, shareable document capturing findings or explaining how something works. Use for personal or team readouts, not customer-facing Warp documentation pages.",
           "on_demand": {
             "protocol": "skill-tree-v1",
             "entry_document": "ACCESS.md",
@@ -2570,7 +2574,7 @@
             "entry_document": "ACCESS.md",
             "prerequisites": [
               "GitHub CLI and repository access for research; separate authorization for external draft PR publication; optional Warp UI/computer-use launch guidance",
-              "Warp source repository context (warp-internal or warp-server), accessible warpdotdev/docs templates and content-design/worthiness references",
+              "Warp source repository context (warp-internal or warp-server); a separate warpdotdev/docs worktree current with origin/main, with its AGENTS.md, canonical .agents guidance, templates and references",
               "present engineer in an interactive session; confidentiality review and separate ordered content-plan then outline confirmations"
             ],
             "reference_files": [
@@ -2597,7 +2601,7 @@
             "entry_document": "ACCESS.md",
             "prerequisites": [
               "GitHub CLI and repository access for research; separate authorization for external draft PR publication; optional Warp UI/computer-use launch guidance",
-              "Warp source repository context (warp-internal or warp-server), accessible warpdotdev/docs templates and content-design/worthiness references",
+              "Warp source repository context (warp-internal or warp-server); a separate warpdotdev/docs worktree current with origin/main, with its AGENTS.md, canonical .agents guidance, templates and references",
               "present engineer in an interactive session; confidentiality review and separate ordered content-plan then outline confirmations"
             ],
             "reference_files": [
