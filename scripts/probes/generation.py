@@ -20,7 +20,7 @@ spec.loader.exec_module(legacy)
 
 def react_guide_links(skill_root):
     """Check the three actionable links from the aggregate guide, not code examples."""
-    guide = (skill_root / "AGENTS.md").read_text()
+    guide = (skill_root / "REFERENCE.md").read_text()
     targets = []
     for title, filename in (
         ("Defer Await Until Needed", "async-defer-await.md"),
@@ -91,7 +91,7 @@ def main():
                     original = legacy.tree(pack_root / resource["source"])
                     adapted = legacy.tree(native_root)
                     legacy.require(set(original) == set(adapted)
-                                   and all(adapted[name] == value for name, value in original.items() if name != "AGENTS.md")
+                                   and all(adapted[name] == value for name, value in original.items() if name != "REFERENCE.md")
                                    and resource["origin"]["relationship"] == "exact-copy"
                                    and variant["origin"] == {**resource["origin"], "relationship": "adapted"},
                                    "React adaptation lost original content or provenance")
@@ -162,7 +162,7 @@ def main():
                                        and (output / "notices/vercel-agent-skills-mit").read_bytes() == notice,
                                        "React export lost adaptation origin or MIT legal closure")
                         exported_evidence.append({"report": report, "guide_targets": targets,
-                                                  "guide_sha256": legacy.hashlib.sha256((output / "skills" / args.skill / "AGENTS.md").read_bytes()).hexdigest()})
+                                                  "guide_sha256": legacy.hashlib.sha256((output / "skills" / args.skill / "REFERENCE.md").read_bytes()).hexdigest()})
                     evidence.setdefault("react_best_practices", []).append({"surface": surface, "snapshot_id": snapshot,
                                                                           "native_guide_targets": native_links,
                                                                           "exports": exported_evidence})
