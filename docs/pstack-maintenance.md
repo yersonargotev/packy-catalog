@@ -13,8 +13,8 @@ The manifest selects the reviewed source for that surface.
 - `packs/pstack/skills/shared/<id>` contains one host-neutral adaptation that
   both surface variants select. It is used where the hosts differ only in the
   execution preface: the principles, `blast-radius`, `bro`, `correct`,
-  `in-your-own-words`, `ketchup`, `reframe`, `sharpen`, `tdd`, `teach`,
-  `technical-writing` and `unslop`.
+  `in-your-own-words`, `ketchup`, `no-prose`, `reframe`, `sharpen`, `tdd`,
+  `teach`, `technical-writing` and `unslop`.
 - `packs/pstack/skills/statechart` contains a shared portable adaptation.
 - `packs/pstack/skills/plugin/<host>/<id>` contains a plugin export source. A
   shared tree that keeps Claude's `disable-model-invocation` uses
@@ -42,19 +42,20 @@ host trees when its workflow needs host-specific steps beyond that section.
 ## Shared runtime distribution
 
 `statechart` has no host-specific delegation or configuration. Both surfaces
-therefore use one adapted tree. Its production TypeScript files, shell launcher,
-and render reference come from the pinned upstream revision. The adaptation adds
+therefore use one adapted tree. Its production TypeScript files, Lean extractor,
+shell launcher, and render reference come from the pinned upstream revision. The adaptation adds
 Packy execution guidance, explicit invocation metadata, and on-demand access.
 Its package metadata omits test commands and development dependencies.
 
-The upstream development tests and recorded TLC corpus are not distributed.
-The complete original has 410 files, including 377 files under `scripts/test`.
+The upstream development tests and recorded TLC and Lean corpora are not
+distributed. The complete original has 498 files, including 443 files under
+`scripts/test`.
 Retaining that tree in addition to the existing original and host adaptations
 would exceed the pinned engine's 1,024-entry Pack budget.
 
 This new resource has an explicit exception to the full-original retention
 policy recorded in ADR 0003. The original entry is retained as
-`references/upstream-SKILL.md`. The complete 410-file upstream inventory is
+`references/upstream-SKILL.md`. The complete 498-file upstream inventory is
 retained in `references/upstream-files.json`, including paths, hashes and modes.
 The manifest's adapted origin points to the entry document. It does not claim
 that typed origin validation checks the runtime files. The separate
@@ -63,7 +64,8 @@ complete inventory against the pinned upstream checkout.
 
 This distinction also addresses the engine's independent cumulative origin
 budget. Indexing the complete statechart origin alongside existing origins
-requires 1,051 entries, above its 1,024 limit. The entry-level origin and explicit
+already required 1,051 entries with the original 410-file inventory, above its
+1,024 limit. The entry-level origin and explicit
 runtime inventory make the distribution reviewable without changing the engine
 or narrowing existing resources' provenance. Existing original trees stay exact.
 
