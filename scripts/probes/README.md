@@ -11,8 +11,8 @@ python3 -B scripts/probes/matty-update.py --upstream /path/to/mattpocock-skills 
 ```
 
 This checks original source bytes/modes, all Matty native trees and on-demand
-entries on Agents and Claude, notices, retained chief-of-staff access with its
-nine-skill procedure closure, rejected chief-of-staff plugin exports,
+entries on Agents and Claude, notices, retained ea (formerly chief-of-staff)
+access with its nine-skill procedure closure, rejected ea plugin exports,
 software-factory's Claude export and rejected Agent Plugins export, uninstall cleanup and unchanged
 ambient/authored state. It never executes a skill or schedules work. See the
 [upstream review](../../docs/design/matty-upstream-2026-11-24.md).
