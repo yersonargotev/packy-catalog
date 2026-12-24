@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "humanlayer",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "description": "HumanLayer skills for visual explanations, pull requests, React types, and agentic workflows",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "humanlayer-skills",
       "repository": "humanlayer/skills",
-      "commit": "ca7c8088db69e315a8b2deea43820270457f8f3c"
+      "commit": "4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329"
     }
   ],
   "resources": [
@@ -284,6 +284,81 @@
           "read access to the target codebase",
           "repository typecheck commands",
           "writable target React codebase"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
+      "id": "rpi",
+      "source": "skills/humanlayer/rpi",
+      "description": "Research a change, work through its design, and implement it from local documents when explicitly invoked",
+      "requires": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "humanlayer-skills",
+        "path": "plugins/rpi/skills/rpi",
+        "relationship": "exact-copy"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "rpi",
+          "invocation": "rpi",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "rpi",
+          "invocation": "/rpi",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "agent-plugins",
+          "name": "rpi",
+          "prerequisites": [
+            "explicit user invocation by name",
+            "read access to the target codebase",
+            "user answers and approval at design review points",
+            "writable target repository when implementing",
+            "writable task directory, .agents/artifacts by default"
+          ],
+          "references": [],
+          "roles": []
+        },
+        {
+          "format": "claude-plugin",
+          "name": "rpi",
+          "prerequisites": [
+            "explicit user invocation by name",
+            "read access to the target codebase",
+            "user answers and approval at design review points",
+            "writable target repository when implementing",
+            "writable task directory, .agents/artifacts by default"
+          ],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "explicit user invocation by name",
+          "read access to the target codebase",
+          "user answers and approval at design review points",
+          "writable target repository when implementing",
+          "writable task directory, .agents/artifacts by default"
         ]
       }
     },
