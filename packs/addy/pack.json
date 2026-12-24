@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "addy",
-  "version": "5.4.0",
+  "version": "5.4.1",
   "description": "Addy agent skills",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "addy-agent-skills",
       "repository": "addyosmani/agent-skills",
-      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08"
     }
   ],
   "resources": [
