@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "emil",
-  "version": "4.4.0",
+  "version": "5.0.0",
   "description": "Emil Kowalski skills for UI design, web and Expo animation, mobile polish, Swift, and frontend libraries",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "emil-skills",
       "repository": "emilkowalski/skills",
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
     }
   ],
   "resources": [
@@ -43,55 +43,9 @@
     },
     {
       "kind": "skill",
-      "id": "animate",
-      "source": "skills/animate",
-      "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
-      "requires": [
-        "skill:choreograph",
-        "skill:pick-ui-library"
-      ],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/animate",
-        "relationship": "exact-copy"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "animate",
-          "invocation": "animate",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "animate",
-          "invocation": "/animate",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": [
-          "writable target project"
-        ]
-      }
-    },
-    {
-      "kind": "skill",
       "id": "animate-expo",
       "source": "skills/animate-expo",
-      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`.",
+      "description": "Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `emil-design-eng`.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -146,63 +100,6 @@
           "real device release build for feel checks",
           "writable target project"
         ]
-      }
-    },
-    {
-      "kind": "skill",
-      "id": "animation-performance",
-      "source": "skills/animation-performance",
-      "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
-      "requires": [],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/animation-performance",
-        "relationship": "exact-copy"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "animation-performance",
-          "invocation": "animation-performance",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "animation-performance",
-          "invocation": "/animation-performance",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "plugin_exports": [
-        {
-          "format": "agent-plugins",
-          "name": "animation-performance",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        },
-        {
-          "format": "claude-plugin",
-          "name": "animation-performance",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        }
-      ],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": []
       }
     },
     {
@@ -267,9 +164,7 @@
       "id": "apple-design",
       "source": "skills/apple-design",
       "description": "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.",
-      "requires": [
-        "skill:animation-performance"
-      ],
+      "requires": [],
       "conflicts": [],
       "notices": [
         "notice:mit"
@@ -367,15 +262,7 @@
         "dependencies": [
           {
             "type": "skill",
-            "target": "emil:animate"
-          },
-          {
-            "type": "skill",
             "target": "emil:animate-expo"
-          },
-          {
-            "type": "skill",
-            "target": "emil:animation-performance"
           },
           {
             "type": "skill",
@@ -403,10 +290,6 @@
           },
           {
             "type": "skill",
-            "target": "emil:find-animation-opportunities"
-          },
-          {
-            "type": "skill",
             "target": "emil:fix-layout-shift"
           },
           {
@@ -416,10 +299,6 @@
           {
             "type": "skill",
             "target": "emil:improve-animations"
-          },
-          {
-            "type": "skill",
-            "target": "emil:interrupt-ui"
           },
           {
             "type": "skill",
@@ -436,14 +315,6 @@
           {
             "type": "skill",
             "target": "emil:prototype"
-          },
-          {
-            "type": "skill",
-            "target": "emil:remove-animations"
-          },
-          {
-            "type": "skill",
-            "target": "emil:review-animations"
           },
           {
             "type": "skill",
@@ -517,7 +388,7 @@
       "kind": "skill",
       "id": "break-ui",
       "source": "skills/break-ui",
-      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
+      "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use improve-animations.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -634,7 +505,7 @@
       "kind": "skill",
       "id": "emil-design-eng",
       "source": "skills/emil-design-eng",
-      "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
+      "description": "Build and polish UI motion and the invisible details that make an interface feel great. Decides whether something should animate, then picks the tool, properties, easing, duration, and exit, and writes it. Use when adding or changing an animation, transition, hover or press state, when polishing a popover, dropdown, tooltip, modal, toast, button, or card, or when asked what would make a component or page feel better. For React Native use animate-expo.",
       "requires": [
         "skill:choreograph"
       ],
@@ -686,73 +557,16 @@
       ],
       "on_demand": {
         "protocol": "skill-tree-v1",
-        "prerequisites": []
-      }
-    },
-    {
-      "kind": "skill",
-      "id": "find-animation-opportunities",
-      "source": "skills/find-animation-opportunities",
-      "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
-      "requires": [
-        "skill:choreograph"
-      ],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/find-animation-opportunities",
-        "relationship": "exact-copy"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "find-animation-opportunities",
-          "invocation": "find-animation-opportunities",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "find-animation-opportunities",
-          "invocation": "/find-animation-opportunities",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "plugin_exports": [
-        {
-          "format": "agent-plugins",
-          "name": "find-animation-opportunities",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        },
-        {
-          "format": "claude-plugin",
-          "name": "find-animation-opportunities",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        }
-      ],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": []
+        "prerequisites": [
+          "writable target project"
+        ]
       }
     },
     {
       "kind": "skill",
       "id": "fix-layout-shift",
       "source": "skills/fix-layout-shift",
-      "description": "Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load. Loads every page on a slow connection with the cache disabled at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video of every fix. Use when asked to find, audit, or fix layout shift, CLS, jumping or jumpy content, janky loading, \"the button moved when I clicked\", or flicker on load. For motion that feels wrong use review-animations; for dropped frames use animation-performance.",
+      "description": "Fix interfaces that move when they shouldn't, in one component or across a whole app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that jitters when a number updates, a label change that pushes its neighbors. Use for any layout shift, CLS, or jumpy content, even in a small snippet, and for flicker on load. For a whole app, it loads every page on a slow connection at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video. For motion that feels wrong or drops frames use improve-animations.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -804,7 +618,7 @@
         "protocol": "skill-tree-v1",
         "prerequisites": [
           "Node with playwright-core, Google Chrome and ffmpeg for measured runs and videos",
-          "running target app",
+          "running target app for the whole-app workflow",
           "user sign-in for authenticated pages",
           "writable target project"
         ]
@@ -868,10 +682,9 @@
       "kind": "skill",
       "id": "improve-animations",
       "source": "skills/improve-animations",
-      "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
+      "description": "Review, audit, and fix motion that already exists, in a diff, a component, or a whole app. Use when asked to review or improve animations, when one is janky, choppy, or drops frames, when asked why it's slow or whether `will-change` helps, when motion jumps, restarts, or ignores clicks if interrupted, when there's too much animation, or to find what should animate and doesn't. For building one new animation use emil-design-eng.",
       "requires": [
-        "skill:choreograph",
-        "skill:review-animations"
+        "skill:choreograph"
       ],
       "conflicts": [],
       "notices": [
@@ -905,10 +718,19 @@
       "surface_exclusions": [],
       "plugin_exports": [
         {
+          "format": "agent-plugins",
+          "name": "improve-animations",
+          "prerequisites": [
+            "The consuming client must support an executor subagent in an isolated Git worktree for the audit execute workflow."
+          ],
+          "references": [],
+          "roles": []
+        },
+        {
           "format": "claude-plugin",
           "name": "improve-animations",
           "prerequisites": [
-            "The consuming client must support the requested read-only and executor subagents for the applicable workflow."
+            "The consuming client must support an executor subagent in an isolated Git worktree for the audit execute workflow."
           ],
           "references": [],
           "roles": []
@@ -917,68 +739,11 @@
       "on_demand": {
         "protocol": "skill-tree-v1",
         "prerequisites": [
-          "background subagent and isolated Git worktree for execute mode",
-          "writable plan directory in the target project"
-        ]
-      }
-    },
-    {
-      "kind": "skill",
-      "id": "interrupt-ui",
-      "source": "skills/interrupt-ui",
-      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
-      "requires": [],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/interrupt-ui",
-        "relationship": "exact-copy"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "interrupt-ui",
-          "invocation": "interrupt-ui",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "interrupt-ui",
-          "invocation": "/interrupt-ui",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "plugin_exports": [
-        {
-          "format": "agent-plugins",
-          "name": "interrupt-ui",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        },
-        {
-          "format": "claude-plugin",
-          "name": "interrupt-ui",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        }
-      ],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": [
-          "running target app with demo data on a local or test environment",
-          "writable target project"
+          "background subagent and isolated Git worktree for audit execute mode",
+          "running target app with demo data on a local or test environment for interrupt mode",
+          "user approval before removing a dependency in remove mode",
+          "writable plan directory in the target project for audit mode",
+          "writable target project for interrupt, remove and requested performance fixes"
         ]
       }
     },
@@ -1039,7 +804,7 @@
       "kind": "skill",
       "id": "mobile-native",
       "source": "skills/mobile-native",
-      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use emil-design-eng; for React Native use animate-expo.",
       "requires": [],
       "conflicts": [],
       "notices": [
@@ -1197,118 +962,6 @@
           "user choice of variant before promotion",
           "writable target project"
         ]
-      }
-    },
-    {
-      "kind": "skill",
-      "id": "remove-animations",
-      "source": "skills/remove-animations",
-      "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
-      "requires": [],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/remove-animations",
-        "relationship": "exact-copy"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "remove-animations",
-          "invocation": "remove-animations",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "remove-animations",
-          "invocation": "/remove-animations",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "plugin_exports": [
-        {
-          "format": "agent-plugins",
-          "name": "remove-animations",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        },
-        {
-          "format": "claude-plugin",
-          "name": "remove-animations",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        }
-      ],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": [
-          "user approval before removing a dependency",
-          "writable target project"
-        ]
-      }
-    },
-    {
-      "kind": "skill",
-      "id": "review-animations",
-      "source": "skills/review-animations",
-      "description": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
-      "requires": [
-        "skill:choreograph"
-      ],
-      "conflicts": [],
-      "notices": [
-        "notice:mit"
-      ],
-      "origin": {
-        "id": "emil-skills",
-        "path": "skills/review-animations",
-        "relationship": "adapted"
-      },
-      "bindings": [
-        {
-          "surface": "agents",
-          "projection": "skill",
-          "name": "review-animations",
-          "invocation": "review-animations",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        },
-        {
-          "surface": "claude",
-          "projection": "skill",
-          "name": "review-animations",
-          "invocation": "/review-animations",
-          "mode": "native",
-          "sharing": "exclusive",
-          "capabilities": []
-        }
-      ],
-      "surface_exclusions": [],
-      "plugin_exports": [
-        {
-          "format": "claude-plugin",
-          "name": "review-animations",
-          "prerequisites": [],
-          "references": [],
-          "roles": []
-        }
-      ],
-      "on_demand": {
-        "protocol": "skill-tree-v1",
-        "prerequisites": []
       }
     },
     {
