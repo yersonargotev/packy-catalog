@@ -148,6 +148,13 @@
       "surface_exclusions": [],
       "plugin_exports": [
         {
+          "format": "agent-plugins",
+          "name": "empirical-research",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        },
+        {
           "format": "claude-plugin",
           "name": "empirical-research",
           "prerequisites": [],
@@ -389,6 +396,13 @@
       ],
       "surface_exclusions": [],
       "plugin_exports": [
+        {
+          "format": "agent-plugins",
+          "name": "project-goals",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        },
         {
           "format": "claude-plugin",
           "name": "project-goals",
