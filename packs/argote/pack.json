@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "argote",
-  "version": "5.6.1",
+  "version": "5.7.0",
   "description": "Yerson Argote's engineering, communication, and issue-delivery workflows, plus a front door to Matt Pocock's skills flow",
   "selectable": true,
   "surfaces": [
@@ -115,6 +115,53 @@
       "on_demand": {
         "protocol": "skill-tree-v1",
         "prerequisites": []
+      }
+    },
+    {
+      "description": "Tests a new request or idea against the project's principles, goals and skills with a small experiment, and returns a verdict",
+      "kind": "skill",
+      "id": "empirical-research",
+      "source": "skills/productivity/empirical-research",
+      "requires": [],
+      "conflicts": [],
+      "notices": [],
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "empirical-research",
+          "invocation": "$empirical-research",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "empirical-research",
+          "invocation": "/empirical-research",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "claude-plugin",
+          "name": "empirical-research",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "authorized access to the sources and tools the experiment needs",
+          "read access to the target project",
+          "writable scratch location"
+        ]
       }
     },
     {
@@ -309,6 +356,53 @@
             "type": "skill",
             "target": "matty:tdd"
           }
+        ]
+      }
+    },
+    {
+      "description": "Defines how a project and its subsystems measure success, and checks work against those goals",
+      "kind": "skill",
+      "id": "project-goals",
+      "source": "skills/productivity/project-goals",
+      "requires": [],
+      "conflicts": [],
+      "notices": [],
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "project-goals",
+          "invocation": "$project-goals",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "project-goals",
+          "invocation": "/project-goals",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "claude-plugin",
+          "name": "project-goals",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "read access to the target project",
+          "user agreement on goals and targets",
+          "writable goals document location"
         ]
       }
     },
