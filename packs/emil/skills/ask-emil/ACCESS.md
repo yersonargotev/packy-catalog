@@ -35,6 +35,7 @@ another skill: read the same prepared entry and use that mode.
 - `/break-ui`: [emil:break-ui]({{packy.access:emil:break-ui}})
 - `/choreograph`: [emil:choreograph]({{packy.access:emil:choreograph}})
 - `/emil-design-eng`: [emil:emil-design-eng]({{packy.access:emil:emil-design-eng}})
+- `/find-me-a-prompt`: [emil:find-me-a-prompt]({{packy.access:emil:find-me-a-prompt}})
 - `/fix-layout-shift`: [emil:fix-layout-shift]({{packy.access:emil:fix-layout-shift}})
 - `/gestures`: [emil:gestures]({{packy.access:emil:gestures}})
 - `/improve-animations`: [emil:improve-animations]({{packy.access:emil:improve-animations}})

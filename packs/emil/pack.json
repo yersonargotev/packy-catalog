@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "id": "emil",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Emil Kowalski skills for UI design, web and Expo animation, mobile polish, Swift, and frontend libraries",
   "selectable": true,
   "surfaces": [
@@ -17,7 +17,7 @@
     {
       "id": "emil-skills",
       "repository": "emilkowalski/skills",
-      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423"
+      "commit": "f5ea3bc7340940483154e298c5c30905bad43b94"
     }
   ],
   "resources": [
@@ -287,6 +287,10 @@
           {
             "type": "skill",
             "target": "emil:emil-design-eng"
+          },
+          {
+            "type": "skill",
+            "target": "emil:find-me-a-prompt"
           },
           {
             "type": "skill",
@@ -564,6 +568,60 @@
     },
     {
       "kind": "skill",
+      "id": "find-me-a-prompt",
+      "source": "skills/find-me-a-prompt",
+      "description": "Look at a project and find which prompts from aiforui.dev/prompts are worth running on it, then run the one you pick.",
+      "requires": [],
+      "conflicts": [],
+      "notices": [
+        "notice:mit"
+      ],
+      "origin": {
+        "id": "emil-skills",
+        "path": "skills/find-me-a-prompt",
+        "relationship": "adapted"
+      },
+      "bindings": [
+        {
+          "surface": "agents",
+          "projection": "skill",
+          "name": "find-me-a-prompt",
+          "invocation": "find-me-a-prompt",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        },
+        {
+          "surface": "claude",
+          "projection": "skill",
+          "name": "find-me-a-prompt",
+          "invocation": "/find-me-a-prompt",
+          "mode": "native",
+          "sharing": "exclusive",
+          "capabilities": []
+        }
+      ],
+      "surface_exclusions": [],
+      "plugin_exports": [
+        {
+          "format": "claude-plugin",
+          "name": "find-me-a-prompt",
+          "prerequisites": [],
+          "references": [],
+          "roles": []
+        }
+      ],
+      "on_demand": {
+        "protocol": "skill-tree-v1",
+        "prerequisites": [
+          "browser for prompts that measure or test the running app",
+          "user choice of prompt before running it",
+          "writable target project for prompts that edit code"
+        ]
+      }
+    },
+    {
+      "kind": "skill",
       "id": "fix-layout-shift",
       "source": "skills/fix-layout-shift",
       "description": "Fix interfaces that move when they shouldn't, in one component or across a whole app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that jitters when a number updates, a label change that pushes its neighbors. Use for any layout shift, CLS, or jumpy content, even in a small snippet, and for flicker on load. For a whole app, it loads every page on a slow connection at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video. For motion that feels wrong or drops frames use improve-animations.",
@@ -804,7 +862,7 @@
       "kind": "skill",
       "id": "mobile-native",
       "source": "skills/mobile-native",
-      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use emil-design-eng; for React Native use animate-expo.",
+      "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, the keyboard covering a submit button, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use emil-design-eng; for React Native use animate-expo.",
       "requires": [],
       "conflicts": [],
       "notices": [
